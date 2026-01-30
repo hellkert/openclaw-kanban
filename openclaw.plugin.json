@@ -1,0 +1,22 @@
+{
+  "id": "kanban",
+  "name": "Kanban Board",
+  "description": "Trello-like Kanban board for task management",
+  "version": "1.0.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "dbPath": {
+        "type": "string",
+        "description": "Path to SQLite database file"
+      }
+    }
+  },
+  "uiHints": {
+    "dbPath": {
+      "label": "Database Path",
+      "placeholder": "~/.openclaw/kanban.db"
+    }
+  }
+}

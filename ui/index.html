@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>Kanban Board - OpenClaw</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 120 120' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='lobster-gradient' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ff4d4d'/%3E%3Cstop offset='100%25' stop-color='%23991b1b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M60 10 C30 10 15 35 15 55 C15 75 30 95 45 100 L45 110 L55 110 L55 100 C55 100 60 102 65 100 L65 110 L75 110 L75 100 C90 95 105 75 105 55 C105 35 90 10 60 10Z' fill='url(%23lobster-gradient)'/%3E%3Cpath d='M20 45 C5 40 0 50 5 60 C10 70 20 65 25 55 C28 48 25 45 20 45Z' fill='url(%23lobster-gradient)'/%3E%3Cpath d='M100 45 C115 40 120 50 115 60 C110 70 100 65 95 55 C92 48 95 45 100 45Z' fill='url(%23lobster-gradient)'/%3E%3Cpath d='M45 15 Q35 5 30 8' stroke='%23ff4d4d' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M75 15 Q85 5 90 8' stroke='%23ff4d4d' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='45' cy='35' r='6' fill='%23050810'/%3E%3Ccircle cx='75' cy='35' r='6' fill='%23050810'/%3E%3Ccircle cx='46' cy='34' r='2.5' fill='%2300e5cc'/%3E%3Ccircle cx='76' cy='34' r='2.5' fill='%2300e5cc'/%3E%3C/svg%3E">
+  <style>
+    /* OpenClaw Design System - Exact match with Control UI */
+    :root {
+      --bg: #12141a;
+      --bg-accent: #14161d;
+      --bg-elevated: #1a1d25;
+      --bg-hover: #262a35;
+      --bg-muted: #262a35;
+      --card: #181b22;
+      --card-foreground: #f4f4f5;
+      --card-highlight: rgba(255, 255, 255, 0.05);
+      --popover: #181b22;
+      --popover-foreground: #f4f4f5;
+      --panel: #12141a;
+      --panel-strong: #1a1d25;
+      --panel-hover: #262a35;
+      --chrome: rgba(18, 20, 26, 0.95);
+      --text: #e4e4e7;
+      --text-strong: #fafafa;
+      --muted: #71717a;
+      --muted-strong: #52525b;
+      --muted-foreground: #71717a;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --border-hover: #52525b;
+      --input: #27272a;
+      --ring: #ff5c5c;
+      --accent: #ff5c5c;
+      --accent-hover: #ff7070;
+      --accent-muted: #ff5c5c;
+      --accent-subtle: rgba(255, 92, 92, 0.15);
+      --accent-foreground: #fafafa;
+      --primary: #ff5c5c;
+      --primary-foreground: #ffffff;
+      --secondary: #1e2028;
+      --secondary-foreground: #f4f4f5;
+      --ok: #22c55e;
+      --ok-subtle: rgba(34, 197, 94, 0.12);
+      --warn: #f59e0b;
+      --warn-subtle: rgba(245, 158, 11, 0.12);
+      --danger: #ef4444;
+      --danger-subtle: rgba(239, 68, 68, 0.12);
+      --info: #3b82f6;
+      --info-subtle: rgba(59, 130, 246, 0.12);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.03);
+      --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.03);
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --font-body: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Light Theme - matches Control UI */
+    [data-theme="light"] {
+      --bg: #fafafa;
+      --bg-accent: #f5f5f5;
+      --bg-elevated: #ffffff;
+      --bg-hover: #f0f0f0;
+      --bg-muted: #f0f0f0;
+      --card: #ffffff;
+      --card-foreground: #18181b;
+      --card-highlight: rgba(0, 0, 0, 0.03);
+      --popover: #ffffff;
+      --popover-foreground: #18181b;
+      --panel: #fafafa;
+      --panel-strong: #f5f5f5;
+      --panel-hover: #ebebeb;
+      --chrome: rgba(250, 250, 250, 0.95);
+      --text: #3f3f46;
+      --text-strong: #18181b;
+      --muted: #71717a;
+      --muted-strong: #52525b;
+      --muted-foreground: #71717a;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --border-hover: #a1a1aa;
+      --input: #e4e4e7;
+      --ring: #dc2626;
+      --accent: #dc2626;
+      --accent-hover: #ef4444;
+      --accent-muted: #dc2626;
+      --accent-subtle: rgba(220, 38, 38, 0.12);
+      --accent-foreground: #ffffff;
+      --primary: #dc2626;
+      --primary-foreground: #ffffff;
+      --secondary: #f4f4f5;
+      --secondary-foreground: #3f3f46;
+      --ok: #16a34a;
+      --ok-subtle: rgba(22, 163, 74, 0.1);
+      --warn: #d97706;
+      --warn-subtle: rgba(217, 119, 6, 0.1);
+      --danger: #dc2626;
+      --danger-subtle: rgba(220, 38, 38, 0.1);
+      --info: #2563eb;
+      --info-subtle: rgba(37, 99, 235, 0.1);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font: 400 14px/1.55 var(--font-body);
+      letter-spacing: -0.02em;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Top Bar - matches Control UI */
+    .topbar {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .topbar-menu-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      transition: all 0.15s;
+    }
+
+    .topbar-menu-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-logo {
+      width: 32px;
+      height: 32px;
+    }
+
+    .topbar-title {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .topbar-title-main {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text-strong);
+    }
+
+    .topbar-title-sub {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topbar-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--ok-subtle);
+      color: var(--ok);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .topbar-status-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--ok);
+      border-radius: 50%;
+    }
+
+    .topbar-btn {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 16px;
+    }
+
+    .topbar-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-strong);
+    }
+
+    .topbar-btn.active {
+      background: var(--accent-subtle);
+      color: var(--accent);
+    }
+
+    .topbar-btn.danger:hover {
+      background: var(--danger-subtle);
+      color: var(--danger);
+    }
+
+    .separator {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+
+    /* Form controls */
+    .select-control {
+      padding: 6px 12px;
+      padding-right: 32px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      font-family: var(--font-body);
+      background: var(--secondary);
+      color: var(--text);
+      cursor: pointer;
+      min-width: 140px;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      transition: border-color 0.12s ease;
+    }
+
+    .select-control:hover {
+      border-color: var(--border-hover);
+    }
+
+    .select-control:focus {
+      outline: none;
+      border-color: var(--border-hover);
+    }
+
+    /* Board container */
+    .board-container {
+      display: flex;
+      gap: 12px;
+      padding: 16px;
+      overflow-x: auto;
+      min-height: calc(100vh - 56px);
+      align-items: flex-start;
+    }
+
+    /* Column */
+    .column {
+      background: var(--panel-strong);
+      border-radius: var(--radius-lg);
+      min-width: 280px;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 88px);
+      border: 1px solid var(--border);
+    }
+
+    .column-header {
+      padding: 14px 14px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .column-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .column-title {
+      font-weight: 600;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .column-count {
+      background: var(--bg-muted);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .column-menu {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      color: var(--muted);
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .column-menu:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .column-cards {
+      padding: 10px;
+      overflow-y: auto;
+      flex: 1;
+      min-height: 40px;
+    }
+
+    .column-cards.drag-over {
+      background: var(--accent-subtle);
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: grab;
+      transition: all 0.15s;
+      border: 1px solid var(--border);
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card.dragging {
+      opacity: 0.5;
+      transform: rotate(2deg);
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-strong);
+      margin-bottom: 6px;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+
+    .card-labels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .card-label {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .label-red { background: var(--danger-subtle); color: var(--danger); }
+    .label-blue { background: var(--info-subtle); color: var(--info); }
+    .label-green { background: var(--ok-subtle); color: var(--ok); }
+    .label-yellow { background: var(--warn-subtle); color: var(--warn); }
+    .label-purple { background: rgba(168, 85, 247, 0.12); color: #a855f7; }
+    .label-default { background: var(--bg-muted); color: var(--muted); }
+
+    [data-theme="light"] .label-purple { background: rgba(147, 51, 234, 0.1); color: #9333ea; }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .card-meta svg {
+      flex-shrink: 0;
+    }
+
+    .card-due {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-due.overdue {
+      color: var(--danger);
+    }
+
+    /* Add card button */
+    .add-card-btn {
+      margin: 8px 10px 10px;
+      padding: 8px 12px;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-md);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: var(--font-body);
+      transition: all 0.12s ease;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+    }
+
+    .add-card-btn:hover {
+      color: var(--text);
+      background: var(--bg-hover);
+    }
+
+    /* Add column */
+    .add-column {
+      min-width: 280px;
+      max-width: 280px;
+    }
+
+    .add-column-btn {
+      width: 100%;
+      padding: 14px;
+      background: transparent;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: var(--font-body);
+      transition: all 0.12s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .add-column-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+      background: var(--panel-strong);
+    }
+
+    /* Context Menu */
+    .context-menu {
+      position: fixed;
+      background: var(--popover);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      min-width: 160px;
+      padding: 4px;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.95);
+      transform-origin: top left;
+      transition: opacity 0.1s, transform 0.1s, visibility 0.1s;
+    }
+
+    .context-menu.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    .context-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      transition: background 0.12s ease;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      font-family: var(--font-body);
+    }
+
+    .context-menu-item:hover {
+      background: var(--bg-hover);
+    }
+
+    .context-menu-item.danger {
+      color: var(--danger);
+    }
+
+    .context-menu-item.danger:hover {
+      background: var(--danger-subtle);
+    }
+
+    .context-menu-separator {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.2s;
+    }
+
+    [data-theme="light"] .modal-overlay {
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: var(--popover);
+      border-radius: var(--radius-lg);
+      width: 90%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      transform: translateY(16px);
+      transition: transform 0.2s;
+    }
+
+    .modal-overlay.active .modal {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-strong);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+      transition: color 0.15s;
+    }
+
+    .modal-close:hover {
+      color: var(--text);
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--muted);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--border-hover);
+    }
+
+    .form-group textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .labels-input {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .label-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .label-checkbox input {
+      width: auto;
+      margin: 0;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      font-family: var(--font-body);
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .btn:hover {
+      border-color: var(--border-hover);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-hover);
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-subtle);
+    }
+
+    /* Loading state */
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .column {
+        min-width: 260px;
+        max-width: 260px;
+      }
+      
+      .board-container {
+        padding: 12px;
+      }
+
+      .topbar-title-sub {
+        display: none;
+      }
+
+      .select-control {
+        min-width: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="topbar-menu-btn" onclick="window.location.href='/'" title="Back to Control UI">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6"/>
+        </svg>
+      </button>
+      <div class="topbar-brand">
+        <svg class="topbar-logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background rounded square -->
+          <rect x="2" y="2" width="28" height="28" rx="6" fill="#ff5c5c"/>
+          <!-- Column 1 (tall) -->
+          <rect x="6" y="6" width="8" height="16" rx="2" fill="white"/>
+          <!-- Column 2 (medium) -->
+          <rect x="18" y="6" width="8" height="11" rx="2" fill="white"/>
+        </svg>
+        <div class="topbar-title">
+          <span class="topbar-title-main">OPENCLAW</span>
+          <span class="topbar-title-sub">KANBAN BOARD</span>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <select id="board-select" class="select-control"></select>
+      <button class="topbar-btn" onclick="loadBoard(currentBoard?.id)" title="Refresh Board">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+          <path d="M21 3v5h-5"/>
+        </svg>
+      </button>
+      <span class="separator"></span>
+      <button class="topbar-btn" onclick="openRenameBoard()" title="Rename Board">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+        </svg>
+      </button>
+      <button class="topbar-btn" onclick="openAddBoard()" title="New Board">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14"/>
+          <path d="M5 12h14"/>
+        </svg>
+      </button>
+      <button class="topbar-btn danger" onclick="confirmDeleteBoard()" title="Delete Board">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18"/>
+          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Board -->
+  <div id="board-container" class="board-container">
+    <div class="loading">Loading...</div>
+  </div>
+
+  <!-- Context Menu -->
+  <div id="context-menu" class="context-menu">
+    <button class="context-menu-item" onclick="handleContextEdit()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"/>
+        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+      </svg>
+      Edit
+    </button>
+    <button class="context-menu-item" onclick="handleContextDuplicate()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+      </svg>
+      Duplicate
+    </button>
+    <div class="context-menu-separator"></div>
+    <button class="context-menu-item danger" onclick="handleContextDelete()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 6h18"/>
+        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+      </svg>
+      Delete
+    </button>
+  </div>
+
+  <!-- Card Modal -->
+  <div id="card-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Add Card</h2>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <form id="card-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="card-title">Title</label>
+            <input type="text" id="card-title" required placeholder="Enter card title...">
+          </div>
+          <div class="form-group">
+            <label for="card-description">Description</label>
+            <textarea id="card-description" placeholder="Add a description..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="card-due-date">Due Date</label>
+            <input type="date" id="card-due-date">
+          </div>
+          <div class="form-group">
+            <label>Labels</label>
+            <div class="labels-input">
+              <label class="label-checkbox label-red">
+                <input type="checkbox" value="urgent"> Urgent
+              </label>
+              <label class="label-checkbox label-blue">
+                <input type="checkbox" value="feature"> Feature
+              </label>
+              <label class="label-checkbox label-green">
+                <input type="checkbox" value="bug"> Bug
+              </label>
+              <label class="label-checkbox label-yellow">
+                <input type="checkbox" value="review"> Review
+              </label>
+              <label class="label-checkbox label-purple">
+                <input type="checkbox" value="idea"> Idea
+              </label>
+            </div>
+          </div>
+          <div class="form-group" id="move-to-group" style="display:none;">
+            <label for="card-column">Move to Column</label>
+            <select id="card-column"></select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="delete-card-btn" class="btn btn-danger" style="display:none;" onclick="deleteCard()">Delete</button>
+          <div style="flex:1;"></div>
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Column Modal -->
+  <div id="column-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="column-modal-title">Add Column</h2>
+        <button class="modal-close" onclick="closeColumnModal()">&times;</button>
+      </div>
+      <form id="column-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="column-name">Column Name</label>
+            <input type="text" id="column-name" required placeholder="Enter column name...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="delete-column-btn" class="btn btn-danger" style="display:none;" onclick="deleteColumn()">Delete</button>
+          <div style="flex:1;"></div>
+          <button type="button" class="btn btn-secondary" onclick="closeColumnModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Board Modal -->
+  <div id="board-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="board-modal-title">New Board</h2>
+        <button class="modal-close" onclick="closeBoardModal()">&times;</button>
+      </div>
+      <form id="board-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="board-name">Board Name</label>
+            <input type="text" id="board-name" required placeholder="Enter board name...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeBoardModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Theme detection from OpenClaw Control UI settings
+    function getOpenClawTheme() {
+      try {
+        const settings = localStorage.getItem('openclaw.control.settings.v1');
+        if (settings) {
+          const parsed = JSON.parse(settings);
+          if (parsed.theme === 'light' || parsed.theme === 'dark') {
+            return parsed.theme;
+          }
+        }
+      } catch (e) {}
+      return 'system';
+    }
+
+    function applyTheme() {
+      const theme = getOpenClawTheme();
+      let resolved = theme;
+      
+      if (theme === 'system') {
+        resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      
+      document.documentElement.dataset.theme = resolved;
+      document.documentElement.style.colorScheme = resolved;
+    }
+
+    applyTheme();
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'openclaw.control.settings.v1') applyTheme();
+    });
+    setInterval(applyTheme, 2000);
+
+    let currentBoard = null;
+    let currentCard = null;
+    let currentColumn = null;
+    let editingColumnId = null;
+    let editingBoardId = null;
+    let allBoards = [];
+
+    // API helpers
+    async function api(endpoint, options = {}) {
+      const res = await fetch(`/kanban/api${endpoint}`, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          ...options.headers,
+        },
+        body: options.body ? JSON.stringify(options.body) : undefined,
+      });
+      return res.json();
+    }
+
+    // Load boards
+    async function loadBoards() {
+      allBoards = await api('/boards');
+      const select = document.getElementById('board-select');
+      select.innerHTML = allBoards.map(b => 
+        `<option value="${b.id}">${escapeHtml(b.name)}</option>`
+      ).join('');
+      
+      if (allBoards.length > 0) {
+        const lastBoardId = localStorage.getItem('kanban_last_board');
+        const boardExists = allBoards.some(b => b.id === parseInt(lastBoardId));
+        const boardId = boardExists ? parseInt(lastBoardId) : allBoards[0].id;
+        select.value = boardId;
+        loadBoard(boardId);
+      } else {
+        document.getElementById('board-container').innerHTML = 
+          '<div class="empty-state">No boards yet. Click ➕ to create one.</div>';
+      }
+    }
+
+    async function loadBoard(boardId) {
+      if (!boardId) return;
+      currentBoard = await api(`/boards/${boardId}`);
+      localStorage.setItem('kanban_last_board', boardId);
+      renderBoard();
+    }
+
+    function renderBoard() {
+      const container = document.getElementById('board-container');
+      
+      if (!currentBoard) {
+        container.innerHTML = '<div class="empty-state">No board selected</div>';
+        return;
+      }
+
+      const columnsHtml = currentBoard.columns.map(col => `
+        <div class="column" data-column-id="${col.id}">
+          <div class="column-header">
+            <div class="column-header-left">
+              <span class="column-title">${escapeHtml(col.name)}</span>
+              <span class="column-count">${col.cards.length}</span>
+            </div>
+            <button class="column-menu" onclick="editColumn(${col.id})">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>
+              </svg>
+            </button>
+          </div>
+          <div class="column-cards" 
+               data-column-id="${col.id}"
+               ondragover="handleDragOver(event)"
+               ondragleave="handleDragLeave(event)"
+               ondrop="handleDrop(event, ${col.id})">
+            ${col.cards.map(card => renderCard(card)).join('')}
+          </div>
+          <button class="add-card-btn" onclick="openAddCard(${col.id})">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            Add a card
+          </button>
+        </div>
+      `).join('');
+
+      container.innerHTML = columnsHtml + `
+        <div class="add-column">
+          <button class="add-column-btn" onclick="openAddColumn()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            Add a column
+          </button>
+        </div>
+      `;
+
+      const columnSelect = document.getElementById('card-column');
+      columnSelect.innerHTML = currentBoard.columns.map(col =>
+        `<option value="${col.id}">${escapeHtml(col.name)}</option>`
+      ).join('');
+    }
+
+    function renderCard(card) {
+      const labels = parseLabels(card.labels);
+      const labelsHtml = labels.map(l => 
+        `<span class="card-label ${getLabelClass(l)}">${escapeHtml(l)}</span>`
+      ).join('');
+
+      const dueClass = card.due_date && new Date(card.due_date) < new Date() ? 'overdue' : '';
+      const dueHtml = card.due_date 
+        ? `<span class="card-due ${dueClass}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg> ${formatDate(card.due_date)}</span>` 
+        : '';
+
+      return `
+        <div class="card" 
+             data-card-id="${card.id}"
+             draggable="true"
+             ondragstart="handleDragStart(event, ${card.id})"
+             ondragend="handleDragEnd(event)"
+             onclick="openEditCard(${card.id})"
+             oncontextmenu="showContextMenu(event, ${card.id})">
+          ${labelsHtml ? `<div class="card-labels">${labelsHtml}</div>` : ''}
+          <div class="card-title">${escapeHtml(card.title)}</div>
+          ${dueHtml || card.description ? `
+            <div class="card-meta">
+              ${dueHtml}
+              ${card.description ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>' : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // Context menu
+    let contextMenuCardId = null;
+
+    function showContextMenu(event, cardId) {
+      event.preventDefault();
+      event.stopPropagation();
+      
+      contextMenuCardId = cardId;
+      const menu = document.getElementById('context-menu');
+      
+      let x = event.clientX;
+      let y = event.clientY;
+      
+      const menuWidth = 160;
+      const menuHeight = 140;
+      if (x + menuWidth > window.innerWidth) x = window.innerWidth - menuWidth - 8;
+      if (y + menuHeight > window.innerHeight) y = window.innerHeight - menuHeight - 8;
+      
+      menu.style.left = x + 'px';
+      menu.style.top = y + 'px';
+      menu.classList.add('active');
+    }
+
+    function hideContextMenu() {
+      document.getElementById('context-menu').classList.remove('active');
+      contextMenuCardId = null;
+    }
+
+    function handleContextEdit() {
+      if (contextMenuCardId) openEditCard(contextMenuCardId);
+      hideContextMenu();
+    }
+
+    async function handleContextDuplicate() {
+      if (!contextMenuCardId) { hideContextMenu(); return; }
+      
+      const card = findCard(contextMenuCardId);
+      if (card) {
+        await api('/cards', {
+          method: 'POST',
+          body: {
+            column_id: card.column_id,
+            title: card.title + ' (copy)',
+            description: card.description,
+            due_date: card.due_date,
+            labels: parseLabels(card.labels)
+          }
+        });
+        loadBoard(currentBoard.id);
+      }
+      hideContextMenu();
+    }
+
+    async function handleContextDelete() {
+      if (!contextMenuCardId) { hideContextMenu(); return; }
+      
+      const card = findCard(contextMenuCardId);
+      if (card && confirm(`Delete "${card.title}"?`)) {
+        await api(`/cards/${contextMenuCardId}`, { method: 'DELETE' });
+        loadBoard(currentBoard.id);
+      }
+      hideContextMenu();
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.context-menu')) hideContextMenu();
+    });
+
+    // Drag and drop
+    let draggedCardId = null;
+
+    function handleDragStart(event, cardId) {
+      draggedCardId = cardId;
+      event.target.classList.add('dragging');
+      event.dataTransfer.effectAllowed = 'move';
+    }
+
+    function handleDragEnd(event) {
+      event.target.classList.remove('dragging');
+      draggedCardId = null;
+    }
+
+    function handleDragOver(event) {
+      event.preventDefault();
+      event.currentTarget.classList.add('drag-over');
+    }
+
+    function handleDragLeave(event) {
+      event.currentTarget.classList.remove('drag-over');
+    }
+
+    async function handleDrop(event, columnId) {
+      event.preventDefault();
+      event.currentTarget.classList.remove('drag-over');
+      
+      if (draggedCardId) {
+        await api(`/cards/${draggedCardId}/move`, {
+          method: 'PUT',
+          body: { column_id: columnId }
+        });
+        loadBoard(currentBoard.id);
+      }
+    }
+
+    // Card modal
+    function openAddCard(columnId) {
+      currentColumn = columnId;
+      currentCard = null;
+      document.getElementById('modal-title').textContent = 'Add Card';
+      document.getElementById('card-form').reset();
+      document.getElementById('delete-card-btn').style.display = 'none';
+      document.getElementById('move-to-group').style.display = 'none';
+      document.getElementById('card-modal').classList.add('active');
+      document.getElementById('card-title').focus();
+    }
+
+    function openEditCard(cardId) {
+      const card = findCard(cardId);
+      if (!card) return;
+
+      currentCard = card;
+      currentColumn = card.column_id;
+      
+      document.getElementById('modal-title').textContent = 'Edit Card';
+      document.getElementById('card-title').value = card.title;
+      document.getElementById('card-description').value = card.description || '';
+      document.getElementById('card-due-date').value = card.due_date ? card.due_date.split('T')[0] : '';
+      document.getElementById('card-column').value = card.column_id;
+      
+      const labels = parseLabels(card.labels);
+      document.querySelectorAll('.labels-input input').forEach(cb => {
+        cb.checked = labels.includes(cb.value);
+      });
+
+      document.getElementById('delete-card-btn').style.display = 'block';
+      document.getElementById('move-to-group').style.display = 'block';
+      document.getElementById('card-modal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('card-modal').classList.remove('active');
+      currentCard = null;
+    }
+
+    // Column modal
+    function openAddColumn() {
+      editingColumnId = null;
+      document.getElementById('column-modal-title').textContent = 'Add Column';
+      document.getElementById('column-form').reset();
+      document.getElementById('delete-column-btn').style.display = 'none';
+      document.getElementById('column-modal').classList.add('active');
+      document.getElementById('column-name').focus();
+    }
+
+    function editColumn(columnId) {
+      const col = currentBoard.columns.find(c => c.id === columnId);
+      if (!col) return;
+      
+      editingColumnId = columnId;
+      document.getElementById('column-modal-title').textContent = 'Edit Column';
+      document.getElementById('column-name').value = col.name;
+      document.getElementById('delete-column-btn').style.display = 'block';
+      document.getElementById('column-modal').classList.add('active');
+    }
+
+    function closeColumnModal() {
+      document.getElementById('column-modal').classList.remove('active');
+      editingColumnId = null;
+    }
+
+    // Board modal
+    function openAddBoard() {
+      editingBoardId = null;
+      document.getElementById('board-modal-title').textContent = 'New Board';
+      document.getElementById('board-form').reset();
+      document.getElementById('board-modal').classList.add('active');
+      document.getElementById('board-name').focus();
+    }
+
+    function openRenameBoard() {
+      if (!currentBoard) return;
+      editingBoardId = currentBoard.id;
+      document.getElementById('board-modal-title').textContent = 'Rename Board';
+      document.getElementById('board-name').value = currentBoard.name;
+      document.getElementById('board-modal').classList.add('active');
+      document.getElementById('board-name').focus();
+    }
+
+    function closeBoardModal() {
+      document.getElementById('board-modal').classList.remove('active');
+      editingBoardId = null;
+    }
+
+    async function confirmDeleteBoard() {
+      if (!currentBoard) return;
+      if (allBoards.length <= 1) {
+        alert('Cannot delete the last board.');
+        return;
+      }
+      if (!confirm(`Delete board "${currentBoard.name}" and all its cards?`)) return;
+      
+      await api(`/boards/${currentBoard.id}`, { method: 'DELETE' });
+      loadBoards();
+    }
+
+    // Form handlers
+    document.getElementById('card-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const title = document.getElementById('card-title').value;
+      const description = document.getElementById('card-description').value;
+      const due_date = document.getElementById('card-due-date').value || null;
+      const labels = Array.from(document.querySelectorAll('.labels-input input:checked')).map(cb => cb.value);
+      const newColumnId = parseInt(document.getElementById('card-column').value);
+
+      if (currentCard) {
+        await api(`/cards/${currentCard.id}`, {
+          method: 'PUT',
+          body: { title, description, due_date, labels }
+        });
+        
+        if (newColumnId !== currentCard.column_id) {
+          await api(`/cards/${currentCard.id}/move`, {
+            method: 'PUT',
+            body: { column_id: newColumnId }
+          });
+        }
+      } else {
+        await api('/cards', {
+          method: 'POST',
+          body: { column_id: currentColumn, title, description, due_date, labels }
+        });
+      }
+
+      closeModal();
+      loadBoard(currentBoard.id);
+    });
+
+    document.getElementById('column-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('column-name').value;
+
+      if (editingColumnId) {
+        await api(`/columns/${editingColumnId}`, { method: 'PUT', body: { name } });
+      } else {
+        await api('/columns', { method: 'POST', body: { board_id: currentBoard.id, name } });
+      }
+
+      closeColumnModal();
+      loadBoard(currentBoard.id);
+    });
+
+    document.getElementById('board-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('board-name').value;
+
+      if (editingBoardId) {
+        await api(`/boards/${editingBoardId}`, { method: 'PUT', body: { name } });
+        closeBoardModal();
+        loadBoards();
+      } else {
+        const board = await api('/boards', { method: 'POST', body: { name } });
+        closeBoardModal();
+        await loadBoards();
+        document.getElementById('board-select').value = board.id;
+        loadBoard(board.id);
+      }
+    });
+
+    async function deleteCard() {
+      if (!currentCard || !confirm('Delete this card?')) return;
+      await api(`/cards/${currentCard.id}`, { method: 'DELETE' });
+      closeModal();
+      loadBoard(currentBoard.id);
+    }
+
+    async function deleteColumn() {
+      if (!editingColumnId || !confirm('Delete this column and all its cards?')) return;
+      await api(`/columns/${editingColumnId}`, { method: 'DELETE' });
+      closeColumnModal();
+      loadBoard(currentBoard.id);
+    }
+
+    // Helpers
+    function findCard(cardId) {
+      for (const col of currentBoard.columns) {
+        const card = col.cards.find(c => c.id === cardId);
+        if (card) return card;
+      }
+      return null;
+    }
+
+    function parseLabels(labelsJson) {
+      if (!labelsJson) return [];
+      try { return JSON.parse(labelsJson); } catch { return []; }
+    }
+
+    function getLabelClass(label) {
+      const classes = { urgent: 'label-red', feature: 'label-blue', bug: 'label-green', review: 'label-yellow', idea: 'label-purple' };
+      return classes[label.toLowerCase()] || 'label-default';
+    }
+
+    function formatDate(dateStr) {
+      return new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Event listeners
+    document.getElementById('board-select').addEventListener('change', (e) => loadBoard(parseInt(e.target.value)));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeColumnModal();
+        closeBoardModal();
+        hideContextMenu();
+      }
+    });
+
+    ['card-modal', 'column-modal', 'board-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal-overlay')) {
+          if (id === 'card-modal') closeModal();
+          else if (id === 'column-modal') closeColumnModal();
+          else closeBoardModal();
+        }
+      });
+    });
+
+    // Initialize
+    loadBoards();
+  </script>
+</body>
+</html>
